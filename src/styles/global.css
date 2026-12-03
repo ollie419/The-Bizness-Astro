@@ -1102,6 +1102,11 @@ html {
   width: 100%;
   height: auto;
 }
+.block-split-media {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 .block-split.image-right .block-split-media { order: 2; }
 .block-split-text.story-text { width: 100%; }
 

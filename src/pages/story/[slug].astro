@@ -147,13 +147,21 @@ const hasContent = story.content && story.content.length > 0;
           );
         }
         if (block._type === 'splitBlock') {
+          const splitImages = [
+            ...(block.image ? [{ ...block.image, caption: block.caption }] : []),
+            ...(block.images || []),
+          ];
           return (
             <div class={`block-split ${block.imageSide === 'right' ? 'image-right' : 'image-left'}${block.pinImage ? ' pin-image' : ''}`}>
-              {block.image && (
-                <figure class="block-split-media">
-                  <img src={urlFor(block.image, 1200)} alt={block.caption || ''} loading="lazy" />
-                  {block.caption && <figcaption>{block.caption}</figcaption>}
-                </figure>
+              {splitImages.length > 0 && (
+                <div class="block-split-media">
+                  {splitImages.map((img) => (
+                    <figure>
+                      <img src={urlFor(img, 1200)} alt={img.caption || ''} loading="lazy" />
+                      {img.caption && <figcaption>{img.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
               )}
               <div class="story-text block-split-text">
                 {paragraphs(block.text).map((t) => (t ? <p>{t}</p> : <br />))}

@@ -41,8 +41,30 @@ export const splitBlock = {
   title: 'Text + image split',
   type: 'object',
   fields: [
-    imageField(),
-    { name: 'caption', title: 'Caption', type: 'string' },
+    {
+      name: 'images',
+      title: 'Images',
+      description: 'One or more. Several images stack in a column beside the text.',
+      type: 'array',
+      of: [
+        {
+          type: 'image',
+          options: { hotspot: true },
+          fields: [{ name: 'caption', title: 'Caption', type: 'string' }],
+        },
+      ],
+    },
+    {
+      // Old single image, kept so existing blocks still work. Hidden once empty.
+      ...imageField('image', 'Image (old)'),
+      hidden: ({ parent }) => !parent?.image,
+    },
+    {
+      name: 'caption',
+      title: 'Caption (old)',
+      type: 'string',
+      hidden: ({ parent }) => !parent?.image,
+    },
     { name: 'text', title: 'Text', type: 'array', of: [{ type: 'block' }] },
     {
       name: 'pinImage',
@@ -66,8 +88,9 @@ export const splitBlock = {
     },
   ],
   preview: {
-    select: { media: 'image', blocks: 'text', side: 'imageSide' },
-    prepare({ media, blocks, side }) {
+    select: { oldMedia: 'image', newMedia: 'images.0', blocks: 'text', side: 'imageSide' },
+    prepare({ oldMedia, newMedia, blocks, side }) {
+      const media = newMedia || oldMedia
       const first = (blocks || []).find((b) => b._type === 'block')
       const text = first?.children?.map((c) => c.text).join('') || ''
       return { media, title: text.slice(0, 80) || 'Text + image', subtitle: `Split — image ${side || 'left'}` }
