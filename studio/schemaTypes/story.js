@@ -39,6 +39,7 @@ export default {
           { title: 'Full screen width image (edge to edge, up to the side lines)', value: 'fullwidth' },
           { title: 'Landscape image (contained width)', value: 'landscape' },
           { title: 'Large image left/right with big title beside it', value: 'side' },
+          { title: 'XLarge image left/right with big title beside it (up to the side line)', value: 'sidexl' },
           { title: 'Full-width image with title overlaid', value: 'overlay' },
         ],
         layout: 'radio',
@@ -75,7 +76,7 @@ export default {
         layout: 'radio',
       },
       initialValue: 'left',
-      hidden: ({ document }) => document?.leadStyle !== 'side',
+      hidden: ({ document }) => !['side', 'sidexl'].includes(document?.leadStyle),
     },
 
     // ── CONTENT ─────────────────────────────────────────────
