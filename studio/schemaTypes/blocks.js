@@ -29,6 +29,19 @@ export const fullImage = {
   fields: [
     imageField(),
     { name: 'caption', title: 'Caption', type: 'string' },
+    {
+      name: 'width',
+      title: 'Width',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Standard (up to 1100px)', value: 'standard' },
+          { title: 'Full screen width (edge to edge, up to the side lines)', value: 'screen' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'standard',
+    },
   ],
   preview: {
     select: { media: 'image', title: 'caption' },

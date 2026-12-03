@@ -1049,6 +1049,9 @@ html {
 .block-text {
   --wide: min(900px, calc(100vw - 280px));
 }
+.block-full-screen {
+  --wide: calc(100vw - 240px);
+}
 .block-row {
   display: grid;
   gap: 20px;
@@ -1207,7 +1210,17 @@ html {
   display: grid;
   grid-template-columns: min(760px, 58%) 1fr;
   gap: 40px;
-  align-items: end;
+  align-items: stretch;
+}
+.lead-sidexl .lead-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.lead-sidexl .lead-subrow {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
 .lead-sidexl .lead-media img { aspect-ratio: 4 / 5; }
 .lead-sidexl.image-right { grid-template-columns: 1fr min(760px, 58%); }

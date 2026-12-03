@@ -140,7 +140,7 @@ const hasContent = story.content && story.content.length > 0;
         }
         if (block._type === 'fullImage' && block.image) {
           return (
-            <figure class="block-full">
+            <figure class={`block-full${block.width === 'screen' ? ' block-full-screen' : ''}`}>
               <img src={urlFor(block.image, 2000)} alt={block.caption || ''} loading="lazy" />
               {block.caption && <figcaption>{block.caption}</figcaption>}
             </figure>
