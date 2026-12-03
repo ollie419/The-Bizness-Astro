@@ -36,6 +36,49 @@ export default {
       options: { hotspot: true },
     },
     {
+      name: 'leadStyle',
+      title: 'Lead layout',
+      description: 'How the top of the article looks. Standard = the current portrait layout.',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Standard (portrait + title below)', value: 'standard' },
+          { title: 'Full-width landscape image', value: 'landscape' },
+          { title: 'Large image left/right with big title beside it', value: 'side' },
+          { title: 'Full-width image with title overlaid', value: 'overlay' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'standard',
+    },
+    {
+      name: 'leadImage',
+      title: 'Lead image',
+      description: 'Used by the non-standard lead layouts. Falls back to the Portrait Image if empty.',
+      type: 'image',
+      options: { hotspot: true },
+    },
+    {
+      name: 'leadSide',
+      title: 'Lead image side',
+      description: 'Only used by the "large image beside title" layout.',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Image left', value: 'left' },
+          { title: 'Image right', value: 'right' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'left',
+    },
+    {
+      name: 'subheading',
+      title: 'Subheading',
+      description: 'Shown under the title in the non-standard lead layouts.',
+      type: 'string',
+    },
+    {
       name: 'content',
       title: 'Article Content',
       description: 'Add blocks in the order they should appear. Overrides Body Text when used.',
