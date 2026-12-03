@@ -142,7 +142,8 @@ tagItems.forEach(item => {
           e.stopPropagation();
           const tag = item.dataset.tag;
           const grid = document.querySelector('.grid');
-          if (!grid) return;
+          // Not on the homepage (e.g. inside an article): go home with this filter applied.
+          if (!grid) { window.location.href = '/?tag=' + encodeURIComponent(tag); return; }
 
           if (activeTag === tag) {
             activeTag = null;
@@ -210,6 +211,7 @@ tagItems.forEach(item => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           const tag = btn.dataset.tag;
+          if (!document.querySelector('.grid')) { window.location.href = '/?tag=' + encodeURIComponent(tag); return; }
           // Trigger same filter logic
           if (activeTag === tag) {
             activeTag = null;
