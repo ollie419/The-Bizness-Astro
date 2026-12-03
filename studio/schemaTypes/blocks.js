@@ -74,14 +74,6 @@ export const splitBlock = {
       initialValue: false,
     },
     {
-      name: 'pinImage',
-      title: 'Keep image fixed while the text scrolls past',
-      description: 'Desktop only. Works best when the text is taller than the image.',
-      type: 'boolean',
-      initialValue: false,
-      hidden: ({ parent }) => !!parent?.slideImages,
-    },
-    {
       name: 'imageSide',
       title: 'Image side',
       type: 'string',
