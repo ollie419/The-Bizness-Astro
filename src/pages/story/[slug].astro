@@ -65,7 +65,7 @@ const hasContent = story.content && story.content.length > 0;
 
     {leadStyle !== 'standard' && (
       <>
-        <section class={`lead lead-${leadStyle} ${leadSide === 'right' ? 'image-right' : 'image-left'}`}>
+        <section class={`lead lead-${leadStyle} ${story.leadSide === 'right' ? 'image-right' : 'image-left'}`}>
           {leadSrc && (
             <div class="lead-media">
               <img src={urlFor(leadSrc, 2400)} alt={story.name} />
