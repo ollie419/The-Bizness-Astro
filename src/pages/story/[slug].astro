@@ -53,13 +53,6 @@ const hasContent = story.content && story.content.length > 0;
             <img src={urlFor(story.portrait)} alt={story.name} />
           )}
         </div>
-        <div class="story-meta">
-          <div class="story-meta-top">
-            <span>{story.name}</span>
-            <span>{story.discipline}</span>
-            <span>{story.location}</span>
-          </div>
-        </div>
       </div>
     )}
 
@@ -74,11 +67,6 @@ const hasContent = story.content && story.content.length > 0;
           <div class="lead-text">
             <h1 class="lead-title">{story.title}</h1>
             {story.subheading && <p class="lead-sub">{story.subheading}</p>}
-            <div class="lead-meta">
-              <span>{story.name}</span>
-              <span>{story.discipline}</span>
-              <span>{story.location}</span>
-            </div>
           </div>
         </section>
         <div class="story-actions">
@@ -170,7 +158,7 @@ const hasContent = story.content && story.content.length > 0;
         }
         if (block._type === 'splitBlock') {
           return (
-            <div class={`block-split ${block.imageSide === 'right' ? 'image-right' : 'image-left'}`}>
+            <div class={`block-split ${block.imageSide === 'right' ? 'image-right' : 'image-left'}${block.pinImage ? ' pin-image' : ''}`}>
               {block.image && (
                 <figure class="block-split-media">
                   <img src={urlFor(block.image, 1200)} alt={block.caption || ''} loading="lazy" />
@@ -197,7 +185,7 @@ const hasContent = story.content && story.content.length > 0;
 <script is:inline>
   // Horizontal scroll galleries: load GSAP only when the page has one.
   (function () {
-    if (!document.querySelector('.block-scroll')) return;
+    if (!document.querySelector('.block-scroll, .pin-image')) return;
     function load(src) {
       return new Promise(function (res, rej) {
         var s = document.createElement('script');
@@ -228,6 +216,24 @@ const hasContent = story.content && story.content.length > 0;
             }
           });
         });
+      });
+      // Split blocks with "keep image fixed": the image column stays put while the text scrolls past.
+      gsap.matchMedia().add('(min-width: 1201px)', function () {
+        document.querySelectorAll('.block-split.pin-image').forEach(function (split) {
+          var media = split.querySelector('.block-split-media');
+          if (!media) return;
+          ScrollTrigger.create({
+            trigger: split,
+            start: 'top 80',
+            end: function () { return 'bottom ' + (80 + media.offsetHeight); },
+            pin: media,
+            pinSpacing: false,
+            invalidateOnRefresh: true
+          });
+        });
+      });
+      document.querySelectorAll('.block-split.pin-image img').forEach(function (img) {
+        if (!img.complete) img.addEventListener('load', function () { ScrollTrigger.refresh(); });
       });
       // Image widths are unknown until they load, so recalculate the scroll distance then.
       document.querySelectorAll('.block-scroll img').forEach(function (img) {

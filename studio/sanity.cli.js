@@ -5,6 +5,7 @@ export default defineCliConfig({
     projectId: 'rscqwpq1',
     dataset: 'production'
   },
+  studioHost: 'thebizness',
   deployment: {
     /**
      * Enable auto-updates for studios.

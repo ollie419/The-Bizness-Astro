@@ -26,15 +26,6 @@ export default {
 
   fields: [
     // ── LEAD ────────────────────────────────────────────────
-    {
-      name: 'name',
-      title: 'Name',
-      type: 'string',
-      group: 'lead',
-      validation: (Rule) => Rule.required(),
-    },
-    { name: 'discipline', title: 'Discipline', type: 'string', group: 'lead' },
-    { name: 'location', title: 'Location', type: 'string', group: 'lead' },
     { name: 'title', title: 'Article title', type: 'string', group: 'lead' },
     {
       name: 'leadStyle',
@@ -44,8 +35,9 @@ export default {
       group: 'lead',
       options: {
         list: [
-          { title: 'Standard (portrait + title below)', value: 'standard' },
-          { title: 'Full-width landscape image', value: 'landscape' },
+          { title: 'Standard (portrait, then title)', value: 'standard' },
+          { title: 'Full screen width image (edge to edge, up to the side lines)', value: 'fullwidth' },
+          { title: 'Landscape image (contained width)', value: 'landscape' },
           { title: 'Large image left/right with big title beside it', value: 'side' },
           { title: 'Full-width image with title overlaid', value: 'overlay' },
         ],
@@ -113,6 +105,15 @@ export default {
     },
 
     // ── HOMEPAGE CARD ───────────────────────────────────────
+    {
+      name: 'name',
+      title: 'Name',
+      type: 'string',
+      group: 'card',
+      validation: (Rule) => Rule.required(),
+    },
+    { name: 'discipline', title: 'Discipline', type: 'string', group: 'card' },
+    { name: 'location', title: 'Location', type: 'string', group: 'card' },
     {
       name: 'portrait',
       title: 'Portrait image',

@@ -45,6 +45,13 @@ export const splitBlock = {
     { name: 'caption', title: 'Caption', type: 'string' },
     { name: 'text', title: 'Text', type: 'array', of: [{ type: 'block' }] },
     {
+      name: 'pinImage',
+      title: 'Keep image fixed while the text scrolls past',
+      description: 'Desktop only. Works best when the text is taller than the image.',
+      type: 'boolean',
+      initialValue: false,
+    },
+    {
       name: 'imageSide',
       title: 'Image side',
       type: 'string',
