@@ -67,11 +67,19 @@ export const splitBlock = {
     },
     { name: 'text', title: 'Text', type: 'array', of: [{ type: 'block' }] },
     {
+      name: 'slideImages',
+      title: 'Slide images sideways while the section stays fixed',
+      description: 'Desktop only. Needs 2 or more images. The text stays put while the images slide in one by one as you scroll.',
+      type: 'boolean',
+      initialValue: false,
+    },
+    {
       name: 'pinImage',
       title: 'Keep image fixed while the text scrolls past',
       description: 'Desktop only. Works best when the text is taller than the image.',
       type: 'boolean',
       initialValue: false,
+      hidden: ({ parent }) => !!parent?.slideImages,
     },
     {
       name: 'imageSide',
