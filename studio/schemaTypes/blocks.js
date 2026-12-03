@@ -67,3 +67,47 @@ export const splitBlock = {
     },
   },
 }
+
+const captionedImages = (min, max) => ({
+  name: 'images',
+  title: 'Images',
+  type: 'array',
+  of: [
+    {
+      type: 'image',
+      options: { hotspot: true },
+      fields: [{ name: 'caption', title: 'Caption', type: 'string' }],
+    },
+  ],
+  validation: (Rule) => Rule.min(min).max(max),
+})
+
+export const imageRow = {
+  name: 'imageRow',
+  title: 'Image pair / trio',
+  type: 'object',
+  fields: [captionedImages(2, 3)],
+  preview: {
+    select: { images: 'images', media: 'images.0' },
+    prepare: ({ images, media }) => ({
+      media,
+      title: `${(images || []).length} images side by side`,
+      subtitle: 'Image pair / trio',
+    }),
+  },
+}
+
+export const scrollGallery = {
+  name: 'scrollGallery',
+  title: 'Horizontal scroll gallery',
+  type: 'object',
+  fields: [captionedImages(2, 20)],
+  preview: {
+    select: { images: 'images', media: 'images.0' },
+    prepare: ({ images, media }) => ({
+      media,
+      title: `${(images || []).length} images`,
+      subtitle: 'Horizontal scroll gallery',
+    }),
+  },
+}

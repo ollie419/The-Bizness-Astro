@@ -40,7 +40,13 @@ export default {
       title: 'Article Content',
       description: 'Add blocks in the order they should appear. Overrides Body Text when used.',
       type: 'array',
-      of: [{ type: 'textBlock' }, { type: 'fullImage' }, { type: 'splitBlock' }],
+      of: [
+        { type: 'textBlock' },
+        { type: 'fullImage' },
+        { type: 'splitBlock' },
+        { type: 'imageRow' },
+        { type: 'scrollGallery' },
+      ],
     },
     {
       name: 'body',
