@@ -36,8 +36,15 @@ export default {
       options: { hotspot: true },
     },
     {
+      name: 'content',
+      title: 'Article Content',
+      description: 'Add blocks in the order they should appear. Overrides Body Text when used.',
+      type: 'array',
+      of: [{ type: 'textBlock' }, { type: 'fullImage' }, { type: 'splitBlock' }],
+    },
+    {
       name: 'body',
-      title: 'Body Text',
+      title: 'Body Text (old — used only if Article Content is empty)',
       type: 'array',
       of: [{ type: 'block' }],
     },

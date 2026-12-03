@@ -17,6 +17,7 @@ name,
   location,
   title,
   body,
+  content,
   imageCredits,
   textCredits,
   portrait,
@@ -25,9 +26,15 @@ name,
 }`, { slug });
  
 const builder = imageUrlBuilder(client);
-function urlFor(source) {
-  return builder.image(source).url();
+function urlFor(source, width) {
+  const img = builder.image(source);
+  return (width ? img.width(width).auto('format') : img).url();
 }
+const paragraphs = (blocks = []) =>
+  blocks
+    .filter((b) => b._type === 'block' && b.children)
+    .map((b) => b.children.map((c) => c.text).join(''));
+const hasContent = story.content && story.content.length > 0;
 ---
 
 <BaseLayout title={`The Bizness — ${story.name}`}>
@@ -62,16 +69,51 @@ function urlFor(source) {
         {story.imageCredits && <span>Images: {story.imageCredits}</span>}
         {story.textCredits && <span>Text: {story.textCredits}</span>}
       </div>
-      <div class="story-text">
-        {story.body?.map((block) => {
-          if (block._type === 'block' && block.children) {
-            const text = block.children.map((child) => child.text).join('');
-            if (!text) return <br />;
-            return <p>{text}</p>;
-          }
-          return null;
-        })}
-      </div>
+      {!hasContent && (
+        <div class="story-text">
+          {story.body?.map((block) => {
+            if (block._type === 'block' && block.children) {
+              const text = block.children.map((child) => child.text).join('');
+              if (!text) return <br />;
+              return <p>{text}</p>;
+            }
+            return null;
+          })}
+        </div>
+      )}
+      {hasContent && story.content.map((block) => {
+        if (block._type === 'textBlock') {
+          return (
+            <div class="story-text">
+              {paragraphs(block.text).map((t) => (t ? <p>{t}</p> : <br />))}
+            </div>
+          );
+        }
+        if (block._type === 'fullImage' && block.image) {
+          return (
+            <figure class="block-full">
+              <img src={urlFor(block.image, 2000)} alt={block.caption || ''} loading="lazy" />
+              {block.caption && <figcaption>{block.caption}</figcaption>}
+            </figure>
+          );
+        }
+        if (block._type === 'splitBlock') {
+          return (
+            <div class={`block-split ${block.imageSide === 'right' ? 'image-right' : 'image-left'}`}>
+              {block.image && (
+                <figure class="block-split-media">
+                  <img src={urlFor(block.image, 1200)} alt={block.caption || ''} loading="lazy" />
+                  {block.caption && <figcaption>{block.caption}</figcaption>}
+                </figure>
+              )}
+              <div class="story-text block-split-text">
+                {paragraphs(block.text).map((t) => (t ? <p>{t}</p> : <br />))}
+              </div>
+            </div>
+          );
+        }
+        return null;
+      })}
     </div>
 
     </main>
