@@ -152,15 +152,17 @@ const hasContent = story.content && story.content.length > 0;
             ...(block.images || []),
           ];
           return (
-            <div class={`block-split ${block.imageSide === 'right' ? 'image-right' : 'image-left'}${block.pinImage ? ' pin-image' : ''}`}>
+            <div class={`block-split ${block.imageSide === 'right' ? 'image-right' : 'image-left'}${block.slideImages ? ' slide-images' : block.pinImage ? ' pin-image' : ''}`}>
               {splitImages.length > 0 && (
                 <div class="block-split-media">
-                  {splitImages.map((img) => (
-                    <figure>
-                      <img src={urlFor(img, 1200)} alt={img.caption || ''} loading="lazy" />
-                      {img.caption && <figcaption>{img.caption}</figcaption>}
-                    </figure>
-                  ))}
+                  <div class="block-split-track">
+                    {splitImages.map((img) => (
+                      <figure>
+                        <img src={urlFor(img, 1200)} alt={img.caption || ''} />
+                        {img.caption && <figcaption>{img.caption}</figcaption>}
+                      </figure>
+                    ))}
+                  </div>
                 </div>
               )}
               <div class="story-text block-split-text">
@@ -183,7 +185,7 @@ const hasContent = story.content && story.content.length > 0;
 <script is:inline>
   // Horizontal scroll galleries: load GSAP only when the page has one.
   (function () {
-    if (!document.querySelector('.block-scroll, .pin-image')) return;
+    if (!document.querySelector('.block-scroll, .pin-image, .slide-images')) return;
     function load(src) {
       return new Promise(function (res, rej) {
         var s = document.createElement('script');
@@ -214,6 +216,30 @@ const hasContent = story.content && story.content.length > 0;
             }
           });
         });
+      });
+      // Split blocks with "slide images": the whole section stays fixed while the images slide sideways.
+      gsap.matchMedia().add('(min-width: 1201px)', function () {
+        document.querySelectorAll('.block-split.slide-images').forEach(function (split) {
+          var media = split.querySelector('.block-split-media');
+          var track = split.querySelector('.block-split-track');
+          if (!media || !track) return;
+          var dist = function () { return Math.max(0, track.scrollWidth - media.clientWidth); };
+          gsap.to(track, {
+            x: function () { return -dist(); },
+            ease: 'none',
+            scrollTrigger: {
+              trigger: split,
+              start: 'center center',
+              end: function () { return '+=' + dist(); },
+              pin: true,
+              scrub: true,
+              invalidateOnRefresh: true
+            }
+          });
+        });
+      });
+      document.querySelectorAll('.block-split.slide-images img').forEach(function (img) {
+        if (!img.complete) img.addEventListener('load', function () { ScrollTrigger.refresh(); });
       });
       // Split blocks with "keep image fixed": the image column stays put while the text scrolls past.
       gsap.matchMedia().add('(min-width: 1201px)', function () {
