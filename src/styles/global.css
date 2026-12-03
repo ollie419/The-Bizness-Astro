@@ -46,19 +46,17 @@ body::after {
   height: 0.25pt;
 }
 
-.corner-line {
-  position: absolute;
+.frame-line {
+  position: fixed;
+  bottom: 40px;
+  width: 120px;
   height: 0.25pt;
   background: var(--blue);
-  top: calc(50% - 20px);
+  z-index: 90;
   pointer-events: none;
-  width: 120px;
 }
-.nav-projects .corner-line,
-.nav-img .corner-line {
-  left: 50%;
-  transform: translateX(-50%);
-}
+.frame-line-left  { left: 0; }
+.frame-line-right { right: 0; }
 
 /* ── DARK MODE ───────────────────────────────────────────── */
 body.dark {
@@ -102,10 +100,54 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .nav-corner:hover::before,
 .nav-corner.active::before { opacity: 1; }
 
-.nav-info    { top: 20px; left: 60px; transform: translate(-50%, -50%); }
+.nav-menu    { top: 20px; left: 60px; transform: translate(-50%, -50%); }
 .nav-tag     { top: 20px; left: calc(100vw - 60px); transform: translate(-50%, -50%); }
-.nav-projects{ bottom: 20px; left: 60px; transform: translate(-50%, 50%); }
-.nav-img     { bottom: 20px; left: calc(100vw - 60px); transform: translate(-50%, 50%); }
+
+/* ── MENU DROPDOWN (Info / IMG / Projects) ───────────────── */
+.menu-dropdown {
+  position: fixed;
+  top: 50px;
+  left: 10px;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.menu-dropdown.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-nav);
+  font-size: 10pt;
+  font-weight: 300;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 0;
+}
+.menu-item::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffff00;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.menu-item:hover::before { opacity: 1; }
 
 /* ── TAG DROPDOWN ────────────────────────────────────────── */
 .tag-dropdown {
@@ -350,7 +392,8 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .story-title-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 16px;
   margin-bottom: 20px;
 }
 .story-title {
@@ -688,6 +731,7 @@ html {
   .side-icon,
   body::before,
   body::after,
+  .frame-line,
   .story-frosted {
     display: none;
   }
@@ -1176,15 +1220,24 @@ html {
 .lead-overlay .lead-sub,
 .lead-overlay .lead-meta span { color: #ffffff; }
 
-/* credits + share under non-standard leads */
-.story-actions {
+/* title row (share button left of title) and subheading + credits line */
+.lead-title-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  width: min(900px, calc(100vw - 280px));
-  margin: 0 auto 32px;
+  gap: 16px;
 }
-.story-actions .story-credits { margin-bottom: 0; }
+.lead-subrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 16px;
+}
+.lead-subrow .lead-sub { margin-top: 0; flex: 1 1 auto; }
+.lead-subrow .story-credits { margin-bottom: 0; gap: 16px; }
+.lead-overlay .story-credits span { color: #ffffff; }
+.lead-overlay .share-btn { background: #ffffff; color: #000000; }
 
 @media (max-width: 1200px) {
   .lead { width: 100%; margin: 0 0 20px; }
@@ -1198,5 +1251,4 @@ html {
   .lead-overlay { height: 75vh; }
   .lead-overlay .lead-text { left: 20px; right: 20px; bottom: 20px; }
   .lead-sub { font-size: 12pt; }
-  .story-actions { width: 100%; padding: 0 20px; margin-bottom: 24px; }
 }

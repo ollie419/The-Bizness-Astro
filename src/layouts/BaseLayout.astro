@@ -115,11 +115,26 @@ const { title = 'The Bizness' } = Astro.props;
         });
       }
 
+      const navMenuBtn = document.getElementById('navMenuBtn');
+      const menuDropdown = document.getElementById('menuDropdown');
+
       navTag?.addEventListener('click', (e) => {
         e.stopPropagation();
         const isOpen = tagDropdown.classList.contains('open');
+        menuDropdown?.classList.remove('open');
+        navMenuBtn?.classList.remove('active');
         tagDropdown.classList.toggle('open', !isOpen);
         navTag.classList.toggle('active', !isOpen);
+      });
+
+      navMenuBtn?.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const isOpen = menuDropdown.classList.contains('open');
+        tagDropdown?.classList.remove('open');
+        navTag?.classList.remove('active');
+        menuDropdown.classList.toggle('open', !isOpen);
+        navMenuBtn.classList.toggle('active', !isOpen);
       });
 
 tagItems.forEach(item => {
@@ -151,12 +166,8 @@ tagItems.forEach(item => {
       document.addEventListener('click', () => {
         tagDropdown?.classList.remove('open');
         navTag?.classList.remove('active');
-      });
-
-      // IMG nav
-      document.querySelector('.nav-img')?.addEventListener('click', (e) => {
-        e.preventDefault();
-        window.location.href = '/img';
+        menuDropdown?.classList.remove('open');
+        navMenuBtn?.classList.remove('active');
       });
 
       // Mobile menu
