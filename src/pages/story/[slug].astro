@@ -107,7 +107,7 @@ const hasContent = story.content && story.content.length > 0;
               <div class="block-scroll-track">
                 {block.images.map((img) => (
                   <figure>
-                    <img src={urlFor(img, 1600)} alt={img.caption || ''} loading="lazy" />
+                    <img src={urlFor(img, 1600)} alt={img.caption || ''} />
                     {img.caption && <figcaption>{img.caption}</figcaption>}
                   </figure>
                 ))}
@@ -184,6 +184,11 @@ const hasContent = story.content && story.content.length > 0;
           });
         });
       });
+      // Image widths are unknown until they load, so recalculate the scroll distance then.
+      document.querySelectorAll('.block-scroll img').forEach(function (img) {
+        if (!img.complete) img.addEventListener('load', function () { ScrollTrigger.refresh(); });
+      });
+      window.addEventListener('load', function () { ScrollTrigger.refresh(); });
     });
   })();
 </script>

@@ -1012,6 +1012,9 @@ html {
   margin-top: 40px;
   margin-bottom: 40px;
 }
+.block-text {
+  --wide: min(900px, calc(100vw - 280px));
+}
 .block-row {
   display: grid;
   gap: 20px;
