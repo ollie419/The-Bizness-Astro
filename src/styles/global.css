@@ -1132,8 +1132,6 @@ html {
     margin-left: 0;
   }
   .block-row.cols-3 { grid-template-columns: 1fr; }
-  .block-scroll { overflow-x: auto; scroll-snap-type: x mandatory; }
-  .block-scroll figure { scroll-snap-align: start; }
   .block-scroll figcaption { padding: 0 20px; }
   .block-scroll img { height: 60vh; }
   .block-scroll-track { padding: 0 20px; }
@@ -1146,8 +1144,7 @@ html {
   .block-split.image-right .block-split-media { order: 0; }
   .block-split-text.story-text { padding: 0 20px; }
   .block-split.slide-images { --frame: 100%; }
-  .block-split.slide-images .block-split-media { overflow-x: auto; scroll-snap-type: x mandatory; }
-  .block-split.slide-images .block-split-track figure { width: 100vw; scroll-snap-align: start; }
+  .block-split.slide-images .block-split-track figure { width: 100vw; }
 }
 
 
@@ -1292,4 +1289,23 @@ html {
   .lead-sidexl.image-right .lead-subrow { align-items: flex-start; }
   .lead-sidexl .story-credits,
   .lead-sidexl.image-right .story-credits { justify-content: flex-start; }
+}
+
+
+/* ── DRAFT PREVIEW BADGE ─────────────────────────────────── */
+.preview-badge {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  padding: 4px 10px;
+  background: #ffff00;
+  color: #000000;
+  font-family: 'acumin-pro', sans-serif;
+  font-size: 8pt;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
 }

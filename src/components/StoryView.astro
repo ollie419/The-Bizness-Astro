@@ -1,0 +1,230 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { client } from '../lib/sanity.js';
+import imageUrlBuilder from '@sanity/image-url';
+
+// One story article. Used by the live page (/story/slug) and the draft preview (/preview/slug).
+const { story, preview = false } = Astro.props;
+
+const builder = imageUrlBuilder(client);
+function urlFor(source, width) {
+  const img = builder.image(source);
+  return (width ? img.width(width).auto('format') : img).url();
+}
+const paragraphs = (blocks = []) =>
+  blocks
+    .filter((b) => b._type === 'block' && b.children)
+    .map((b) => b.children.map((c) => c.text).join(''));
+const leadStyle = story.leadStyle || 'standard';
+const leadSrc = story.leadImage || story.portrait;
+const hasContent = story.content && story.content.length > 0;
+---
+
+<BaseLayout title={`The Bizness — ${story.name}`}>
+  <script>document.body.classList.add('story-page');</script>
+  {preview && <div class="preview-badge">Draft preview</div>}
+  <main class="story">
+    {leadStyle === 'standard' && (
+      <div class="story-top">
+        <div class="story-portrait">
+          {story.portrait && (
+            <img src={urlFor(story.portrait)} alt={story.name} />
+          )}
+        </div>
+      </div>
+    )}
+
+    {leadStyle !== 'standard' && (
+      <>
+        <section class={`lead lead-${leadStyle} ${story.leadSide === 'right' ? 'image-right' : 'image-left'}`}>
+          {leadSrc && (
+            <div class="lead-media">
+              <img src={urlFor(leadSrc, 2400)} alt={story.name} />
+            </div>
+          )}
+          <div class="lead-text">
+            <div class="lead-title-row">
+              <h1 class="lead-title">{story.title}</h1>
+            </div>
+            <div class="lead-subrow">
+              {story.subheading ? <p class="lead-sub">{story.subheading}</p> : <span></span>}
+              <div class="story-credits">
+                {story.imageCredits && <span>Images: {story.imageCredits}</span>}
+                {story.textCredits && <span>Text: {story.textCredits}</span>}
+              </div>
+            </div>
+          </div>
+        </section>
+      </>
+    )}
+
+    <div class="story-body">
+      {leadStyle === 'standard' && (
+        <>
+          <div class="story-title-row">
+            <h1 class="story-title">{story.title}</h1>
+          </div>
+          <div class="story-credits">
+            {story.imageCredits && <span>Images: {story.imageCredits}</span>}
+            {story.textCredits && <span>Text: {story.textCredits}</span>}
+          </div>
+        </>
+      )}
+      {!hasContent && (
+        <div class="story-text">
+          {story.body?.map((block) => {
+            if (block._type === 'block' && block.children) {
+              const text = block.children.map((child) => child.text).join('');
+              if (!text) return <br />;
+              return <p>{text}</p>;
+            }
+            return null;
+          })}
+        </div>
+      )}
+      {hasContent && story.content.map((block) => {
+        if (block._type === 'textBlock') {
+          return (
+            <div class="story-text block-text">
+              {paragraphs(block.text).map((t) => (t ? <p>{t}</p> : <br />))}
+            </div>
+          );
+        }
+        if (block._type === 'imageRow' && block.images?.length) {
+          return (
+            <div class={`block-row cols-${Math.min(block.images.length, 3)}`}>
+              {block.images.map((img) => (
+                <figure>
+                  <img src={urlFor(img, 1200)} alt={img.caption || ''} loading="lazy" />
+                  {img.caption && <figcaption>{img.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          );
+        }
+        if (block._type === 'scrollGallery' && block.images?.length) {
+          return (
+            <div class="block-scroll">
+              <div class="block-scroll-track">
+                {block.images.map((img) => (
+                  <figure>
+                    <img src={urlFor(img, 1600)} alt={img.caption || ''} />
+                    {img.caption && <figcaption>{img.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            </div>
+          );
+        }
+        if (block._type === 'fullImage' && block.image) {
+          return (
+            <figure class={`block-full${block.width === 'screen' ? ' block-full-screen' : ''}`}>
+              <img src={urlFor(block.image, 2000)} alt={block.caption || ''} loading="lazy" />
+              {block.caption && <figcaption>{block.caption}</figcaption>}
+            </figure>
+          );
+        }
+        if (block._type === 'splitBlock') {
+          const splitImages = [
+            ...(block.image ? [{ ...block.image, caption: block.caption }] : []),
+            ...(block.images || []),
+          ];
+          return (
+            <div class={`block-split ${block.imageSide === 'right' ? 'image-right' : 'image-left'}${block.slideImages ? ' slide-images' : ''}`}>
+              {splitImages.length > 0 && (
+                <div class="block-split-media">
+                  <div class="block-split-track">
+                    {splitImages.map((img) => (
+                      <figure>
+                        <img src={urlFor(img, 1200)} alt={img.caption || ''} />
+                        {img.caption && <figcaption>{img.caption}</figcaption>}
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <div class="story-text block-split-text">
+                {paragraphs(block.text).map((t) => (t ? <p>{t}</p> : <br />))}
+              </div>
+            </div>
+          );
+        }
+        return null;
+      })}
+    </div>
+
+    </main>
+<div class="story-footer">
+    {story.tag && (
+      <a class="story-tag-link" href={`/?tag=${story.tag}`}>Tag: {story.tag}</a>
+    )}
+    <a class="home-link" href="/">← Home</a>
+  </div>
+<script is:inline>
+  // Scroll-driven galleries and sliding splits (GSAP ScrollTrigger). Loads only on pages that use them.
+  (function () {
+    if (!document.querySelector('.block-scroll, .slide-images')) return;
+    function load(src) {
+      return new Promise(function (res, rej) {
+        var s = document.createElement('script');
+        s.src = src; s.onload = res; s.onerror = rej;
+        document.head.appendChild(s);
+      });
+    }
+    var base = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/';
+    load(base + 'gsap.min.js').then(function () {
+      return load(base + 'ScrollTrigger.min.js');
+    }).then(function () {
+      gsap.registerPlugin(ScrollTrigger);
+      // Phones: the address bar showing/hiding must not re-trigger layout while pinned.
+      ScrollTrigger.config({ ignoreMobileResize: true });
+
+      function slide(trigger, track, frame, start) {
+        var dist = function () { return Math.max(0, track.scrollWidth - frame.clientWidth); };
+        gsap.to(track, {
+          x: function () { return -dist(); },
+          ease: 'none',
+          scrollTrigger: {
+            trigger: trigger,
+            start: start,
+            end: function () { return '+=' + dist(); },
+            pin: true,
+            scrub: true,
+            invalidateOnRefresh: true
+          }
+        });
+      }
+
+      // Horizontal scroll galleries: every screen size.
+      document.querySelectorAll('.block-scroll').forEach(function (sec) {
+        slide(sec, sec.querySelector('.block-scroll-track'), sec, 'center center');
+      });
+
+      var mm = gsap.matchMedia();
+      // Sliding split, desktop: the whole section (text + images) stays fixed.
+      mm.add('(min-width: 1201px)', function () {
+        document.querySelectorAll('.block-split.slide-images').forEach(function (split) {
+          var media = split.querySelector('.block-split-media');
+          var track = split.querySelector('.block-split-track');
+          if (media && track) slide(split, track, media, 'center center');
+        });
+      });
+      // Sliding split, phones and tablets: the images stay fixed at the top while they slide,
+      // then the text carries on scrolling below.
+      mm.add('(max-width: 1200px)', function () {
+        document.querySelectorAll('.block-split.slide-images').forEach(function (split) {
+          var media = split.querySelector('.block-split-media');
+          var track = split.querySelector('.block-split-track');
+          if (media && track) slide(media, track, media, 'top 60');
+        });
+      });
+
+      // Image widths are unknown until they load, so recalculate the scroll distance then.
+      document.querySelectorAll('.block-scroll img, .slide-images img').forEach(function (img) {
+        if (!img.complete) img.addEventListener('load', function () { ScrollTrigger.refresh(); });
+      });
+      window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+    });
+  })();
+</script>
+</BaseLayout>

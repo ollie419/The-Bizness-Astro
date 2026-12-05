@@ -1,0 +1,39 @@
+---
+// Draft preview. Rendered on request (not at build time), so it always shows the latest saved draft.
+export const prerender = false;
+
+import StoryView from '../../components/StoryView.astro';
+import { previewClient } from '../../lib/sanity.js';
+import { storyQuery } from '../../lib/storyQuery.js';
+
+const secret = process.env.PREVIEW_SECRET || import.meta.env.PREVIEW_SECRET;
+const { slug } = Astro.params;
+
+// First visit: open /preview/any-slug?secret=YOUR_SECRET once. That sets a 30-day cookie on this browser.
+const given = Astro.url.searchParams.get('secret');
+if (secret && given && given === secret) {
+  Astro.cookies.set('preview', secret, {
+    httpOnly: true,
+    secure: true,
+    sameSite: 'lax',
+    path: '/',
+    maxAge: 60 * 60 * 24 * 30,
+  });
+  return Astro.redirect(Astro.url.pathname);
+}
+
+const allowed = secret && Astro.cookies.get('preview')?.value === secret;
+if (!allowed) {
+  return new Response('Not found', { status: 404 });
+}
+
+const story = await previewClient.fetch(storyQuery, { slug });
+if (!story) {
+  return new Response('No story with that slug', { status: 404 });
+}
+
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+
+<StoryView story={story} preview />

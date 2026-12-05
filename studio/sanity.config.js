@@ -13,6 +13,23 @@ const structure = (S) =>
       S.documentTypeListItem('info').title('Info page'),
     ])
 
+// "Open preview" button on stories. Opens the draft on the live site (no rebuild needed).
+const PREVIEW_BASE = 'https://the-bizness-astro.vercel.app'
+const openPreview = (props) => {
+  const slug = props.draft?.slug?.current || props.published?.slug?.current
+  return {
+    label: 'Open preview',
+    onHandle: () => {
+      if (!slug) {
+        window.alert('Add a slug first: Credits & URL tab, then click Generate.')
+      } else {
+        window.open(`${PREVIEW_BASE}/preview/${slug}`, '_blank')
+      }
+      props.onComplete()
+    },
+  }
+}
+
 export default defineConfig({
   name: 'default',
   title: 'the bizness',
@@ -24,5 +41,9 @@ export default defineConfig({
 
   schema: {
     types: schemaTypes,
+  },
+
+  document: {
+    actions: (prev, {schemaType}) => (schemaType === 'story' ? [openPreview, ...prev] : prev),
   },
 })
