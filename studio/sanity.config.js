@@ -14,7 +14,7 @@ const structure = (S) =>
     ])
 
 // "Open preview" button on stories. Opens the draft on the live site (no rebuild needed).
-const PREVIEW_BASE = 'https://the-bizness-astro.vercel.app'
+const PREVIEW_BASE = 'https://the-bizness.vercel.app'
 const openPreview = (props) => {
   const slug = props.draft?.slug?.current || props.published?.slug?.current
   return {
