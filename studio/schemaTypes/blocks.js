@@ -154,37 +154,3 @@ export const scrollGallery = {
     }),
   },
 }
-
-export const rollingImage = {
-  name: 'rollingImage',
-  title: 'Static image, text rolls past',
-  type: 'object',
-  fields: [
-    imageField(),
-    { name: 'caption', title: 'Caption', type: 'string' },
-    { name: 'text', title: 'Text', type: 'array', of: [{ type: 'block' }] },
-    {
-      name: 'align',
-      title: 'Image position',
-      description: 'Far left / far right makes the image larger and sits it right up against the side line. The text rolls past in the space beside it.',
-      type: 'string',
-      options: {
-        list: [
-          { title: 'Centre (text rolls over the image)', value: 'center' },
-          { title: 'Far left (against the side line)', value: 'left' },
-          { title: 'Far right (against the side line)', value: 'right' },
-        ],
-        layout: 'radio',
-      },
-      initialValue: 'center',
-    },
-  ],
-  preview: {
-    select: { media: 'image', blocks: 'text', align: 'align' },
-    prepare({ media, blocks, align }) {
-      const first = (blocks || []).find((b) => b._type === 'block')
-      const text = first?.children?.map((c) => c.text).join('') || ''
-      return { media, title: text.slice(0, 80) || 'Static image, text rolls past', subtitle: `Static image — ${align || 'center'}` }
-    },
-  },
-}
