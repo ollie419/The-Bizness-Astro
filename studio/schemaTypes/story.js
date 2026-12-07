@@ -92,6 +92,7 @@ export default {
         { type: 'splitBlock' },
         { type: 'imageRow' },
         { type: 'scrollGallery' },
+        { type: 'rollingImage' },
       ],
     },
     {

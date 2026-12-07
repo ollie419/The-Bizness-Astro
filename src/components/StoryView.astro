@@ -149,6 +149,19 @@ const hasContent = story.content && story.content.length > 0;
             </div>
           );
         }
+        if (block._type === 'rollingImage' && block.image) {
+          return (
+            <section class={`block-rolling align-${block.align || 'center'}`}>
+              <figure class="block-rolling-media">
+                <img src={urlFor(block.image, 2400)} alt={block.caption || ''} loading="lazy" />
+                {block.caption && <figcaption>{block.caption}</figcaption>}
+              </figure>
+              <div class="story-text block-rolling-text">
+                {paragraphs(block.text).map((t) => (t ? <p>{t}</p> : <br />))}
+              </div>
+            </section>
+          );
+        }
         return null;
       })}
     </div>
