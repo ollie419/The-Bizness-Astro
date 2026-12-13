@@ -45,6 +45,9 @@ body::after {
   right: 0;
   height: 0.25pt;
 }
+body.dark::before,
+body.dark::after { background: #1c1c1c; }
+body.dark::before { box-shadow: 120px 0 0 0 #1c1c1c, calc(100vw - 120px) 0 0 0 #1c1c1c; }
 
 /* ── DARK MODE ───────────────────────────────────────────── */
 body.dark {
