@@ -21,8 +21,9 @@ function urlFor(source) {
   <main class="img-page">
     <div class="img-header">
       <p class="img-curated" id="curatedBy">
-        Curated by {moodboards[0]?.curator}
+        Image selection by {moodboards[0]?.curator}
       </p>
+      <p class="img-credit">All images remain the property of their respective copyright holders; no ownership is claimed</p>
       {moodboards.length > 1 && (
         <select class="img-archive" id="archiveSelect">
           <option value="" disabled selected>Archive</option>
@@ -47,6 +48,10 @@ function urlFor(source) {
   </div>
 
   <script define:vars={{ moodboards: moodboards, builderConfig: { projectId: 'rscqwpq1', dataset: 'production' } }}>
+    // No right-click menu or dragging images out on this page.
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+    document.addEventListener('dragstart', (e) => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+
     const imgGrid = document.getElementById('imgGrid');
     const curatedBy = document.getElementById('curatedBy');
     const archiveSelect = document.getElementById('archiveSelect');
@@ -64,7 +69,7 @@ function urlFor(source) {
     function renderMoodboard(index) {
       const m = moodboards[index];
       if (!m) return;
-      curatedBy.textContent = `Curated by ${m.curator || ''}`;
+      curatedBy.textContent = `Image selection by ${m.curator || ''}`;
       imgGrid.innerHTML = '';
       m.images?.forEach(image => {
         const div = document.createElement('div');

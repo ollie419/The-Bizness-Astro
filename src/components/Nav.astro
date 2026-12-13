@@ -1,4 +1,26 @@
 ---
+import { client } from '../lib/sanity.js';
+
+// Only list tags that at least one published story uses.
+const allTags = [
+  { value: 'art', label: 'Art' },
+  { value: 'architecture', label: 'Architecture' },
+  { value: 'design', label: 'Design' },
+  { value: 'fashion', label: 'Fashion' },
+  { value: 'film', label: 'Film' },
+  { value: 'food', label: 'Food' },
+  { value: 'home', label: 'Home & Interior' },
+  { value: 'music', label: 'Music/Sound' },
+  { value: 'photography', label: 'Photography' },
+  { value: 'sport', label: 'Sport' },
+];
+let usedTags = null;
+try {
+  usedTags = new Set(await client.fetch(`*[_type == "story" && defined(slug.current) && defined(tag)].tag`));
+} catch (e) {
+  usedTags = null; // if the lookup fails, show every tag rather than none
+}
+const tags = usedTags ? allTags.filter((t) => usedTags.has(t.value)) : allTags;
 ---
 
 <!-- NAV CORNERS -->
@@ -13,16 +35,7 @@
 
 <!-- Tag dropdown -->
 <div class="tag-dropdown" id="tagDropdown">
-  <span class="tag-item" data-tag="art">Art</span>
-  <span class="tag-item" data-tag="architecture">Architecture</span>
-  <span class="tag-item" data-tag="design">Design</span>
-  <span class="tag-item" data-tag="fashion">Fashion</span>
-  <span class="tag-item" data-tag="film">Film</span>
-  <span class="tag-item" data-tag="food">Food</span>
-  <span class="tag-item" data-tag="home">Home & Interior</span>
-  <span class="tag-item" data-tag="music">Music/Sound</span>
-  <span class="tag-item" data-tag="photography">Photography</span>
-  <span class="tag-item" data-tag="sport">Sport</span>
+  {tags.map((t) => <span class="tag-item" data-tag={t.value}>{t.label}</span>)}
 </div>
 
 <!-- Logo -->

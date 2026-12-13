@@ -40,9 +40,32 @@ const splitLast = (t = '') => {
             <div class="card-bar">
               <p class="card-blurb">{story.blurb}</p>
             </div>
+            <div class="card-hover">
+              <div class="ch-name">{story.name}</div>
+              <div class="ch-disc">{story.discipline}</div>
+              <p class="ch-blurb">{story.blurb}</p>
+            </div>
           </article>
         </a>
       ))}
     </div>
   </main>
+  {/* Reference card: keeps the original hover (slide-up panel) for comparison. Delete this block to remove it. */}
+  {stories[0] && (
+    <aside class="card-ref-wrap" aria-hidden="true">
+      <div class="card-ref-caption">Reference: original hover</div>
+      <article class="card card-ref">
+        <div class="card-img">
+          {stories[0].portrait && <img src={urlFor(stories[0].portrait)} alt="" />}
+        </div>
+        <div class="card-label">
+          <div class="card-name">{splitLast(stories[0].name).map((line) => <span class="card-line">{line}</span>)}</div>
+          <div class="card-discipline">{splitLast(stories[0].discipline).map((line) => <span class="card-line">{line}</span>)}</div>
+        </div>
+        <div class="card-bar">
+          <p class="card-blurb">{stories[0].blurb}</p>
+        </div>
+      </article>
+    </aside>
+  )}
 </BaseLayout>
