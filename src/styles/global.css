@@ -1,7 +1,7 @@
 /* ── TOKENS ─────────────────────────────────────────────── */
 :root {
-  --bg:          #c4c4c4;
-  --blue:        #000080;
+  --bg:          #b3c2c9;
+  --blue:        #ffffff;
 
 --font-nav:    'acumin-pro', sans-serif;
   --font-serif:  'Cormorant Garamond', Georgia, serif;
@@ -29,14 +29,14 @@ body::before,
 body::after {
   content: '';
   position: fixed;
-  background: var(--blue);
+  background: #c3d4db;
   z-index: 90;
   pointer-events: none;
 }
 body::before {
   top: 0; bottom: 0;
   width: 0.25pt;
-  box-shadow: 120px 0 0 0 var(--blue), calc(100vw - 120px) 0 0 0 var(--blue);
+  box-shadow: 120px 0 0 0 #c3d4db, calc(100vw - 120px) 0 0 0 #c3d4db;
   left: 0;
 }
 body::after {
@@ -80,7 +80,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #ffff00;
+  background: #ffae00;
   z-index: -1;
   opacity: 0;
   transition: opacity 0.15s ease;
@@ -121,25 +121,12 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
   font-size: 10pt;
   font-weight: 300;
   color: var(--blue);
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.08em;
   padding: 2px 0;
+  transition: color 0.15s ease;
 }
-.menu-item::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #ffff00;
-  transform: translate(-50%, -50%);
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-.menu-item:hover::before { opacity: 1; }
+.menu-item:hover { color: #ffae00; }
 
 /* ── TAG DROPDOWN ────────────────────────────────────────── */
 .tag-dropdown {
@@ -164,7 +151,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
   font-family: var(--font-nav);
   font-size: 10pt;
   font-weight: 300;
-  color: #888888;
+  color: #ffffff;
   text-transform: capitalize;
   letter-spacing: 0.06em;
   cursor: pointer;
@@ -177,7 +164,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
   transition: color 0.15s ease;
 }
 .tag-item:hover,
-.tag-item.active { color: var(--blue); }
+.tag-item.active { color: #ffae00; }
 
 /* ── LOGO ────────────────────────────────────────────────── */
 .nav-logo {
@@ -189,7 +176,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
   font-family: 'Satoshi', 'Space Grotesk', sans-serif;
   font-size: var(--logo-large);
   font-weight: 700;
-  color: var(--blue);
+  color: #000000;
   text-transform: uppercase;
   letter-spacing: 0.02em;
   line-height: 1;
@@ -197,6 +184,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
   cursor: pointer;
   transition: font-size 0.1s linear, top 0.1s linear;
 }
+body.dark .nav-logo { color: #ffffff; }
 .nav-logo.scrolled {
   font-size: var(--logo-small);
   top: 13px;
@@ -254,7 +242,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
   left: 0;
   right: 0;
   height: 180px;
-  background: rgba(0, 0, 128, 0.8);
+  background: rgba(0, 85, 196, 0.8);
   transform: translateY(100%);
   transition: transform 0.35s ease;
   z-index: 1;
@@ -273,7 +261,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
   right: 10px;
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: flex-start;
   z-index: 3;
   pointer-events: none;
   transition: transform 0.35s ease;
@@ -284,7 +272,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .card-name {
   font-family: 'acumin-pro', sans-serif;
-  font-size: clamp(8pt, 1.2vw, 14pt);
+  font-size: clamp(6pt, calc(1.2vw - 2pt), 12pt);
   font-weight: 200;
   color: #ffffff;
   text-transform: uppercase;
@@ -297,7 +285,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .card-discipline {
   font-family: 'acumin-pro', sans-serif;
-  font-size: clamp(8pt, 1.2vw, 14pt);
+  font-size: clamp(6pt, calc(1.2vw - 2pt), 12pt);
   font-weight: 200;
   color: #ffffff;
   text-align: right;
@@ -483,7 +471,7 @@ body.story-page .nav-logo {
   left: 0;
   right: 0;
   height: 40px;
-  background: rgba(196, 196, 196, 0.75);
+  background: rgba(179, 194, 201, 0.75);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(8px);
   z-index: 89;
@@ -554,7 +542,7 @@ body.dark .mobile-nav {
 }
 .info-text p {
   font-family: 'acumin-pro', sans-serif;
-  font-size: 8pt;
+  font-size: 12pt;
   font-weight: 200;
   color: var(--blue);
   line-height: 1.6;
@@ -566,7 +554,7 @@ body.dark .mobile-nav {
 
 .info-enquiry {
   font-family: 'acumin-pro', sans-serif;
-  font-size: 8pt;
+  font-size: 12pt;
   font-weight: 200;
   color: var(--blue);
   margin-top: 16px;
@@ -708,7 +696,7 @@ html {
   }
   .card-name,
   .card-discipline {
-    font-size: 9pt;
+    font-size: 7pt;
   }
   .card-label {
     bottom: 10px;
@@ -740,7 +728,7 @@ html {
     left: 0;
     right: 0;
     z-index: 100;
-    background: rgba(196, 196, 196, 0.75);
+    background: rgba(179, 194, 201, 0.75);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     height: 56px;
@@ -771,7 +759,7 @@ html {
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: #ffff00;
+    background: #ffae00;
     border: none;
     cursor: pointer;
     padding: 0;
@@ -791,7 +779,7 @@ html {
     top: 56px;
     right: 16px;
     width: 160px;
-    background: rgba(196, 196, 196, 0.5);
+    background: rgba(179, 194, 201, 0.5);
     z-index: 200;
     display: flex;
     flex-direction: column;
@@ -1300,7 +1288,7 @@ html {
   transform: translateX(-50%);
   z-index: 200;
   padding: 4px 10px;
-  background: #ffff00;
+  background: #ffae00;
   color: #000000;
   font-family: 'acumin-pro', sans-serif;
   font-size: 8pt;
