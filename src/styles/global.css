@@ -412,7 +412,8 @@ body.dark .nav-logo { color: #ffffff; }
 .story {
   padding-top: 150px;
   padding-bottom: 120px;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden turns this into a scroll container, which can upset pinned blocks */
+  overflow-x: clip;
 }
 
 .story-top {
@@ -574,7 +575,8 @@ body.story-page .nav-logo {
 body.dark .story-frosted {
   background: rgba(0, 0, 0, 0.75);
 }
-body.dark .mobile-nav {
+body.dark .mobile-nav,
+body.dark .mobile-bottom {
   background: rgba(0, 0, 0, 0.75);
 }
 
@@ -978,7 +980,9 @@ html {
     left: 0;
     right: 0;
     z-index: 90;
-    background: var(--bg);
+    background: rgba(179, 194, 201, 0.75);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     border-top: 0.5px solid var(--blue);
     height: 48px;
     display: flex;
@@ -1000,8 +1004,11 @@ html {
 
   .nav-logo {
     display: block;
-    font-size: min(100px, 13vw);
-    top: 100px;
+    --logo-m: min(100px, 13vw);
+    --gap-m: 32px;
+    font-size: var(--logo-m);
+    /* gap from the 56px top bar to the top of the letters */
+    top: calc(56px + var(--gap-m) - 0.154 * var(--logo-m));
     left: 50%;
     transform: translateX(-50%);
     letter-spacing: 0.02em;
@@ -1017,7 +1024,8 @@ html {
   }
 
   .home {
-    padding-top: 250px;
+    /* same gap from the bottom of the letters to the cards */
+    padding-top: calc(56px + 64px + 0.731 * min(100px, 13vw));
     padding-bottom: 80px;
     padding-left: 16px;
     padding-right: 16px;

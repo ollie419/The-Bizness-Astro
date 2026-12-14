@@ -189,6 +189,7 @@ const hasContent = story.content && story.content.length > 0;
             start: start,
             end: function () { return '+=' + dist(); },
             pin: true,
+            anticipatePin: 1,
             scrub: true,
             invalidateOnRefresh: true
           }
@@ -219,11 +220,18 @@ const hasContent = story.content && story.content.length > 0;
         });
       });
 
-      // Image widths are unknown until they load, so recalculate the scroll distance then.
-      document.querySelectorAll('.block-scroll img, .slide-images img').forEach(function (img) {
-        if (!img.complete) img.addEventListener('load', function () { ScrollTrigger.refresh(); });
+      // Anything that changes the page height after load (lazy images above a pinned block, fonts)
+      // would leave pin positions stale and make blocks jump. Recalculate when that happens.
+      var refreshTimer;
+      function queueRefresh() {
+        clearTimeout(refreshTimer);
+        refreshTimer = setTimeout(function () { ScrollTrigger.refresh(); }, 150);
+      }
+      document.querySelectorAll('.story img').forEach(function (img) {
+        if (!img.complete) img.addEventListener('load', queueRefresh);
       });
-      window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueRefresh);
+      window.addEventListener('load', queueRefresh);
     });
   })();
 </script>
