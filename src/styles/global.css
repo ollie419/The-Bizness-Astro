@@ -326,6 +326,9 @@ body.dark .nav-logo { color: #ffffff; }
 .grid .card .card-img img { transition: filter 0.35s ease; }
 .grid .card:hover .card-img img,
 .grid .card.tapped .card-img img { filter: blur(2px) grayscale(1); }
+/* inverted B&W (negative) on hover / tap, all sizes */
+.grid .card:hover .card-img img,
+.grid .card.tapped .card-img img { filter: blur(2px) grayscale(1) invert(1); }
 .grid .card .card-bar { display: none; }
 .grid .card .card-discipline { display: none; }
 .grid .card .card-label { top: 10px; bottom: auto; }
